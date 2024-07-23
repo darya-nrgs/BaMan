@@ -23,6 +23,6 @@ class Comment(models.Model):
 
 
 class Like(models.Model):
-    owner = models.ForeignKey(Users ,on_delete = models.CASCADE,related_name='likes',blank=True)
+    owner = models.ForeignKey(Users ,on_delete = models.CASCADE,related_name='owner_likes',blank=True)
     post = models.ForeignKey( Post ,on_delete = models.CASCADE ,related_name='likes' )
-    like = models.BooleanField()
+    like = models.BooleanField(default=True)

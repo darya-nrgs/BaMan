@@ -41,18 +41,15 @@ class CommentViewSet(ModelViewSet):
         return Response( comment_Serializer(comments ,many = True).data )
 
 
-
 class LikeViewSet(ModelViewSet):
     queryset = Like.objects.all()
     serializer_class = like_Serializer
     permission_classes = [
         IsAuthenticated,
-        IsOwnerOrReadOnly,
-    ]
+        IsOwnerOrReadOnly,]
 
     def perform_create(self ,serializer):
         return serializer.save(owner = self.request.user)
-
 
     def create(self ,request , pk=None):
         serializer = self.get_serializer(data = request.data)
@@ -63,20 +60,18 @@ class LikeViewSet(ModelViewSet):
         # post = Post.objects.get(id = post_id)
         return Response(post_serializer(post).data , status=HTTP_201_CREATED)
 
-
     def update(self ,request , pk=None):
         like = get_object_or_404(Like ,id = pk)
-        post = like.post
         self.check_object_permissions(request , like)
         serializer = likeUpdate_serializer(like ,data = request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response(post_serializer(post).data)
+        like = serializer.data
+        return Response(like)
 
 
-    def destroy(self ,request , pk=None):
-        like = get_object_or_404(Like ,id = pk)
-        post = like.post
-        self.check_object_permissions(request , like)
-        like.delete() 
-        return Response(post_serializer(post).data)
+    @action(detail=True)
+    def get_like(self ,request ,pk = None):
+        post = get_object_or_404(Post ,pk = pk)
+        likes = Like.objects.filter(post = Post).order_by('-p_date')
+        return Response( like_Serializer(likes ,many = True).data )
