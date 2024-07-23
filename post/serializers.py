@@ -26,7 +26,8 @@ class post_serializer(serializers.ModelSerializer):
 class hashtag_serializers(serializers.ModelSerializer):
     class Meta:
         model =Hashtag
-        fields ='__all__'
+        exclude = ('owner',)
+        read_only_field = ['owner']
 
 
 class category_serializers(serializers.ModelSerializer):

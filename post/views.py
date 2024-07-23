@@ -31,6 +31,9 @@ class hashtag_views(ModelViewSet):
     queryset = Hashtag.objects.all()
     serializer_class=hashtag_serializers
     search_fields = ["title"]
+    
+    def perform_create(self, serializer_class):
+        serializer_class.save(owner=self.request.user)
 
     def get_permissions(self):
         if self.action == 'list':
@@ -38,7 +41,7 @@ class hashtag_views(ModelViewSet):
         elif self.action == 'create':
             permission_classes = [IsAuthenticated]
         else:
-            permission_classes = [IsSuperUserOrReadOnly , IsOwnerOrReadOnly]
+            permission_classes = [IsOwnerOrReadOnly ]
         return [permission() for permission in permission_classes]
 
 

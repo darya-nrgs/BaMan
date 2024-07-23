@@ -25,6 +25,7 @@ class Category(models.Model):
 
 class Hashtag(models.Model):    
     title=models.CharField(max_length=60 , unique=True )
+    owner = models.ForeignKey(Users,on_delete=models.CASCADE , related_name="created%(app_label)s_%(class)s_related" , default=20)
     def __str__(self):
         return self.title
   
