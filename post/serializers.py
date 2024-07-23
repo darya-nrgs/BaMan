@@ -5,11 +5,11 @@ from user.serializers import SignupSerializer
 
 class post_serializer(serializers.ModelSerializer):
     def get_owner(self, obj):
-        return { # Return a dictionary
+        return {
             "username": obj.owner.username,
             "email": obj.owner.email,
-            "fname": obj.owner.fname, # Assuming you have 'fname' in your User model
-            "lname": obj.owner.lname, # Assuming you have 'lname' in your User model
+            "fname": obj.owner.fname, 
+            "lname": obj.owner.lname, 
         }
 
     owner = serializers.SerializerMethodField("get_owner")

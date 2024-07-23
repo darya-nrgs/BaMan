@@ -10,7 +10,7 @@ from django.contrib.auth import authenticate
 
 class UserViewSet(viewsets.ModelViewSet):
     queryset = Users.objects.all()
-    permission_classes = [AllowAny]
+    permission_classes = [IsSuperUserOrStaffReadOnly]
 
     def get_serializer_class(self):
         if self.request.user.is_superuser and self.action == 'create':

@@ -13,9 +13,6 @@ class IsSuperUserOrReadOnly(BasePermission):
         )
 
 
-
-
-
 class IsSuperUserOrStaffReadOnly(BasePermission):
     def has_permission(self, request, view):
         return bool(
