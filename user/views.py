@@ -1,10 +1,4 @@
 from .permissions import IsSuperUserOrStaffReadOnly , IsSuperUser
-
-# class UserRegister(ModelViewSet):
-#     queryset=Users.objects.all()
-#     serializer_class = SignupSerializerAdmin
-#     ordering_field = []
-#     # permission_classes = (IsSuperUserOrStaffReadOnly,)
 from rest_framework import viewsets, status
 from rest_framework.response import Response
 from rest_framework.decorators import action

@@ -6,7 +6,7 @@ app_name = "user"
 
 
 router = routers.SimpleRouter()
-router.register('signup',UserViewSet, basename = "UserList"),
+router.register('ul',UserViewSet, basename = "UserList"),
 
 urlpatterns = [
     path("", include(router.urls)),

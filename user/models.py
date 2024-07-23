@@ -6,7 +6,6 @@ from safedelete.models import SafeDeleteModel
 # from django_prometheus.models import ExportModelOperationsMixin
 from safedelete.models import SOFT_DELETE, UniqueConstraint, SOFT_DELETE_CASCADE
 from django.db.models import Q
-import re
 from django.core.exceptions import ValidationError
 
 
