@@ -1,4 +1,5 @@
 from django.db import models
+from user.models import Users
 import re
 import uuid
 # Create your models here.
@@ -14,5 +15,6 @@ def validate_iranian_phone_number(value):
 
 class Phone_number(models.Model):
     phonenumber = models.CharField(max_length=11, blank=True, validators=[validate_iranian_phone_number])
+    owner = models.ForeignKey(Users,on_delete=models.CASCADE , related_name="created%(app_label)s_%(class)s_related" , default=20)
     def __str__(self):
         return self.phonenumber

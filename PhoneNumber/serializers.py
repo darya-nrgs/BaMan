@@ -4,4 +4,5 @@ from .models import Phone_number
 class phone_Serializer(serializers.ModelSerializer):
     class Meta:
         model = Phone_number
-        fields= '__all__'
+        exclude = ('owner',)
+        read_only_field = ('owner',)
