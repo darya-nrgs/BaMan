@@ -9,9 +9,9 @@ https://docs.djangoproject.com/en/4.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
-
 from pathlib import Path
 import os
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -49,8 +49,10 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
 
 
-    'post',
     'user',
+    'post',
+    'Comment',
+    'PhoneNumber',
     'safedelete',
 
     'allauth',
@@ -180,7 +182,7 @@ REST_FRAMEWORK = {
 
 }
 REST_AUTH_SERIALIZERS = {
-    'USER_DETAILS_SERIALIZER': 'user.serializers.SignupSerializer',
+    # 'USER_DETAILS_SERIALIZER': 'user.serializers.SignupSerializer',
     'LOGIN_SERIALIZER' : 'user.serializers.SignInSerializer',
 
 }
@@ -198,8 +200,8 @@ REST_AUTH = {
 
 
 
-# # ACCOUNT_EMAIL_VERIFICATION = 'none'
-# EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+# ACCOUNT_EMAIL_VERIFICATION = 'none'
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 # EMAIL_HOST =  config('EMAIL_HOST')
 # EMAIL_PORT =  config('EMAIL_PORT')
 # EMAIL_HOST_USER =  config('EMAIL_HOST_USER') 
