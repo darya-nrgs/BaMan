@@ -21,6 +21,13 @@ from decouple import config
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = config('SECRET_KEY')
+# SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = config('SOCIAL_AUTH_GOOGLE_OAUTH2_KEY')
+# SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = config('SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET')
+# SOCIAL_AUTH_GOOGLE_OAUTH2_SCOPE = config('SOCIAL_AUTH_GOOGLE_OAUTH2_SCOPE')
+
+# GOOGL_CLIENT_ID = config('GOOGLE_CLIENT_ID')
+# GOOGL_CLIENT_SECRET = config('GOOGLE_CLIENT_SECRET')
+# GOOGLE_REDIRECT_URL = config('GOOGLE_REDIRECT_URL')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -32,6 +39,7 @@ AUTHENTICATION_BACKENDS = [
 
     'django.contrib.auth.backends.ModelBackend',
     'allauth.account.auth_backends.AuthenticationBackend',
+    # 'social_core.backends.google.GoogleOAuth2',
 ]
 
 
@@ -51,33 +59,39 @@ INSTALLED_APPS = [
 
     'user',
     'post',
+    'Store',
     'Comment',
     'PhoneNumber',
     'safedelete',
+    # 'BiKhabi-oauth-app',
 
     'allauth',
     'allauth.account',
     "allauth.socialaccount",
     'dj_rest_auth.registration',
     'allauth.socialaccount.providers.google',
+    # 'social_django',
+    # 'rest_framework_social_oauth2',
     # 'django_prometheus',
 ]
 
 SITE_ID = 1
 
 SOCIALACCOUNT_PROVIDERS = {
-    'google': {
-        'SCOPE': [
-            'profile',
-            'email',
-        ],
-        'APP': {
-            'client_id': '747309140873-sqitn722gku65q.apps.googleusercontent.com',
-            'secret': 'ip1-mGTtRc31XGsxrfuZ8CLB',
-            'key': ''
-        }
-    }
-}
+          'google': {
+              'APP': {
+                #   'client_id': '373228220698-md6fedilc8h5ebso143rl9u24qma7o31.apps.googleusercontent.com',
+                #   'secret': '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',
+              },
+              'SCOPE': [
+                  'profile',
+                  'email'
+              ],
+              'AUTH_PARAMS': {
+                  'access_type': 'online',
+              }
+          }
+      }
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -87,7 +101,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    "allauth.account.middleware.AccountMiddleware",
+    'allauth.account.middleware.AccountMiddleware',
+    # 'social_django.middleware.SocialAuthExceptionMiddleware',
     # 'safedelete.middleware.SafeDeleteMiddleware',
     # 'whitenoise.middleware.WhiteNoiseMiddleware',  # File server middleware
 ]
@@ -174,16 +189,18 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
+        # 'rest_framework.authentication.TokenAuthentication',
     ),
-    # 'DEFAULT_FILTER_BACKENDS': [
-    #     'django_filters.rest_framework.DjangoFilterBackend'],
-    #     'DEFAULT_FILTER_BACKENDS':
-    #         ['django_filters.rest_framework.DjangoFilterBackend']
+    'DEFAULT_SCHEMA_CLASS': (
+        'rest_framework.schemas.coreapi.AutoSchema'),
+
 
 }
 REST_AUTH_SERIALIZERS = {
     # 'USER_DETAILS_SERIALIZER': 'user.serializers.SignupSerializer',
     'LOGIN_SERIALIZER' : 'user.serializers.SignInSerializer',
+    # 'TOKEN_SERIALIZER': 'my_app.serializers.GoogleSocialAuthSerializer',
+    
 
 }
 
@@ -199,11 +216,11 @@ REST_AUTH = {
 }
 
 
-
-# ACCOUNT_EMAIL_VERIFICATION = 'none'
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-# EMAIL_HOST =  config('EMAIL_HOST')
-# EMAIL_PORT =  config('EMAIL_PORT')
-# EMAIL_HOST_USER =  config('EMAIL_HOST_USER') 
-# EMAIL_HOST_PASSWORD =  config('EMAIL_HOST_PASSWORD')
-# EMAIL_USE_TLS = True
+EMAIL_BACKEND = config('EMAIL_BACKEND')
+EMAIL_HOST = config('EMAIL_HOST')
+EMAIL_HOST_USER = config('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
+EMAIL_PORT = config('EMAIL_PORT')
+EMAIL_USE_TLS = config('EMAIL_USE_TLS')
+EMAIL_USE_SSL = config('EMAIL_USE_SSL')
+DEFAULT_FROM_EMAIL = 'BaMan'

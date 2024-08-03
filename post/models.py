@@ -35,15 +35,14 @@ class Post(SafeDeleteModel):
     title=models.CharField(max_length=50)
     image = models.ImageField(upload_to = generate_random_filename , max_length = 300) #null = False
     seller_page_url = models.URLField(max_length=200 , blank=True, null= True)
-    phone_number = models.ForeignKey(Phone_number,on_delete=models.CASCADE,null=True ,related_name='phone_number')
+    # phone_number = models.ForeignKey(Phone_number,on_delete=models.CASCADE,null=True ,related_name='phone_number')
     #save it as a text file
-    # phone_number = models.CharField(max_length=11, blank=True,validators=[validate_iranian_phone_number],null=True)
+    Phone_number = models.TextField(max_length= 11)
     category = models.ForeignKey(Category,null=True, blank=True, on_delete=models.SET_NULL , related_name='category')
     price = models.DecimalField(max_digits=10, decimal_places= 2  , default = 0.00)
     currency = models.CharField(max_length=10 , choices= [('USD' , 'US dollars'),('EUR', 'euro'),('GBP', 'British pound'),('RIAL', 'pehen')])
     caption = models.TextField(max_length=500)
     created_on = models.DateTimeField(auto_now_add=True)
-    # owner = models.ForeignKey(settings.AUTH_USER_MODEL,null=True,on_delete=models.SET_NULL)
     owner = models.ForeignKey(Users,on_delete=models.CASCADE , related_name="created%(app_label)s_%(class)s_related" , default=20)
     hashtag = models.ForeignKey(Hashtag,null=True, blank=True, on_delete=models.SET_NULL , related_name='hashtag')
     def __str__(self):
