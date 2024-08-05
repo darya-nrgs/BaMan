@@ -27,3 +27,5 @@ Client secret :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
 
 Your app password for your device (GMAIL)
 gbnb trls yzbo psdf
+
+redirected_url : http://localhost:8000/auth-receiver
