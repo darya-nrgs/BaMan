@@ -11,7 +11,7 @@ fix:
 
 -check : I want my authenticated user to see a person's phone who added in a post. but I don't want them to have access to my phone lists
 -login with google account
--verify email after all the other changes (because you need console.cloud.google.com for your project) I fix it with Django smtp but I should replace the example.com with the actual website address
+-verify email after all the other changes (because you need console.cloud.google.com for your project) 
  -
 
 
@@ -20,7 +20,10 @@ fix:
 http://127.0.0.1:8000/ul/rest-auth/login/ : you can login ( must include username & pass )
 http://127.0.0.1:8000/ul/signup/ : it's wrong
 
+my app name in google cloud console is : BaMan
+client id : 373417502264-v74i0m7prl6esrd8ak7gl1flkr7vffru.apps.googleusercontent.com
 
-client id : 373228220698-md6fedilc8h5ebso143rl9u24qma7o31.apps.googleusercontent.com
+Client secret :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
 
-Client secret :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
+Your app password for your device (GMAIL)
+gbnb trls yzbo psdf
