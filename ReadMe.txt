@@ -38,7 +38,11 @@ auth_provider_x509_cert_url:"https://www.googleapis.com/oauth2/v1/certs"
 
 redirect_uris:SOCIAL_AUTH_GOOGLE_OAUTH2_KEY
 
+
 javascript_origins":[http://localhost:8000]
+
+javascript_origins":["http://localhost:8000"]
+
 
 Your app password for your device (GMAIL)
 gbnb trls yzbo psdf
