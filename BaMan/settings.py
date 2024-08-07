@@ -67,26 +67,29 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     'dj_rest_auth.registration',
     'allauth.socialaccount.providers.google',
-    # 'social_django',
     # 'rest_framework_social_oauth2',
-    # 'django_prometheus',
 ]
 
 SITE_ID = 1
 
 SOCIALACCOUNT_PROVIDERS = {
-          'google': {
-              'APP': {
-              },
-              'SCOPE': [
-                  'profile',
-                  'email'
-              ],
-              'AUTH_PARAMS': {
-                  'access_type': 'online',
-              }
-          }
-      }
+"google": {
+    "APP": {
+        "client_id": config("SOCIAL_AUTH_GOOGLE_OAUTH2_KEY"),
+        "secret": config("SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET"),
+        "key": ""
+    },
+    # These are provider-specific settings that can only be
+    # listed here:
+    "SCOPE": [
+        "profile",
+        "email",
+    ],
+    "AUTH_PARAMS": {
+        "access_type": "offline",
+        'callback_url':'http://localhost:8080/Callback'
+    }
+}}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
