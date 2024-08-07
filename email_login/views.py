@@ -114,5 +114,5 @@ from dj_rest_auth.registration.views import SocialLoginView
 
 class GoogleLogin(SocialLoginView): 
     adapter_class = GoogleOAuth2Adapter
-    callback_url = 'http://localhost:8080'
+    callback_url = 'http://localhost:8000/callback'
     client_class = OAuth2Client
