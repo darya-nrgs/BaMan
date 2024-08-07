@@ -32,13 +32,13 @@ auth_uri:"https://accounts.google.com/o/oauth2/auth"
 
 token_uri:"https://oauth2.googleapis.com/token"
 
-redirected_url : 'http://localhost:8080/Callback', 'http://localhost:8080'
+redirected_url : 'http://localhost:8000/Callback'
 
 auth_provider_x509_cert_url:"https://www.googleapis.com/oauth2/v1/certs"
 
 redirect_uris:SOCIAL_AUTH_GOOGLE_OAUTH2_KEY
 
-javascript_origins":["http://localhost"]
+javascript_origins":["http://localhost:8000"]
 
 Your app password for your device (GMAIL)
 gbnb trls yzbo psdf
@@ -46,3 +46,5 @@ gbnb trls yzbo psdf
 
 
 https://accounts.google.com/o/oauth2/v2/auth?redirect_uri='http://localhost:8080/Callback'&prompt=consent&response_type=code&client_id="373417502264-v74i0m7prl6esrd8ak7gl1flkr7vffru.apps.googleusercontent.com"&scope=openid%20email&access_type=offline
+
+http://127.0.0.1:8000/rest-auth/google/?code=4%2F0AZEOvhV5qNkTEnISqWASmWy0O6UaivxTrQvfc6RFUF9Hqxuezmz1EH-umQj0TkeJS_98Xw&scope=email+profile+openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email&authuser=0&prompt=none
