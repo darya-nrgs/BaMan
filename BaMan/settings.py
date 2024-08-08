@@ -58,7 +58,6 @@ INSTALLED_APPS = [
     'post',
     'Store',
     'Comment',
-    'safedelete',
     'PhoneNumber',
     'email_login',
 
@@ -67,7 +66,6 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     'dj_rest_auth.registration',
     'allauth.socialaccount.providers.google',
-    # 'rest_framework_social_oauth2',
 ]
 
 SITE_ID = 1
