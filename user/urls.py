@@ -4,12 +4,9 @@ from rest_framework import routers
 
 app_name = "user"
 
-
 router = routers.SimpleRouter()
-router.register('ul',UserViewSet, basename = "UserList"),
+router.register('ul', UserViewSet, basename="UserList")
 
 urlpatterns = [
     path("", include(router.urls)),
-
 ]
-
