@@ -125,13 +125,35 @@ WSGI_APPLICATION = 'BaMan.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'bikhabidb',
+        'USER': 'root',
+        'PASSWORD': 'menu-online',
+        'HOST': 'localhost',
+        'PORT': '',
     }
 }
 
+# DATABASES = {
+#     'dev': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     },
+    
+#     'production': {
+#         'ENGINE': 'django_prometheus.db.backends.mysql',
+#         'NAME':config('NAME'),
+#         'USER':config('USER'),
+#         'PASSWORD':config('PASSWORD'),
+#         'HOST':config('HOST'),  # Change to your MySQL server host if needed
+#         'PORT':config('PORT'),           # Leave empty to use the default MySQL port (usually 3306)
+#     }
+# }
+
+# DATABASES['default'] = DATABASES['dev' if DEBUG else 'production']
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
