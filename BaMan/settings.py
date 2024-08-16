@@ -61,7 +61,7 @@ INSTALLED_APPS = [
     'safedelete',
     'PhoneNumber',
     'email_login',
-
+    'drf_spectacular',
     'allauth',
     'allauth.account',
     "allauth.socialaccount",
