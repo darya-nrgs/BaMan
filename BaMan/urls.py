@@ -10,7 +10,6 @@ urlpatterns = [
     path('p/',include("post.urls")),
     path('phone/',include("PhoneNumber.urls")),
     path('comment/',include("Comment.urls")),
-    path('', include('email_login.urls')),
     path('ul/rest-auth/', include('dj_rest_auth.urls')),
     path('ul/rest-auth/registration/', include('dj_rest_auth.registration.urls')),
     path('ul/rest-auth/password/reset/confirm/<uidb64>/<token>/', PasswordResetConfirmView.as_view(), name='password_reset_confirm'),

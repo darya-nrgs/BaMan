@@ -12,12 +12,9 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 from pathlib import Path
 import os
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 from decouple import config 
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = config('SECRET_KEY')
@@ -52,44 +49,42 @@ INSTALLED_APPS = [
     'dj_rest_auth',
     'rest_framework',
     'rest_framework.authtoken',
-
+    'drf_spectacular',
 
     'user',
     'post',
     'Store',
     'Comment',
-    'safedelete',
     'PhoneNumber',
-    'email_login',
+    # 'email_login',
 
     'allauth',
     'allauth.account',
     "allauth.socialaccount",
     'dj_rest_auth.registration',
-    'allauth.socialaccount.providers.google',
-    # 'rest_framework_social_oauth2',
+    # 'allauth.socialaccount.providers.google',
 ]
 
 SITE_ID = 1
 
-SOCIALACCOUNT_PROVIDERS = {
-"google": {
-    "APP": {
-        "client_id": config("SOCIAL_AUTH_GOOGLE_OAUTH2_KEY"),
-        "secret": config("SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET"),
-        "key": ""
-    },
-    # These are provider-specific settings that can only be
-    # listed here:
-    "SCOPE": [
-        "profile",
-        "email",
-    ],
-    "AUTH_PARAMS": {
-        "access_type": "offline",
-        'callback_url':'http://localhost:8080/Callback'
-    }
-}}
+# SOCIALACCOUNT_PROVIDERS = {
+# "google": {
+#     "APP": {
+#         "client_id": config("SOCIAL_AUTH_GOOGLE_OAUTH2_KEY"),
+#         "secret": config("SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET"),
+#         "key": ""
+#     },
+#     # These are provider-specific settings that can only be
+#     # listed here:
+#     "SCOPE": [
+#         "profile",
+#         "email",
+#     ],
+#     "AUTH_PARAMS": {
+#         "access_type": "offline",
+#         'callback_url':'http://localhost:8080/Callback'
+#     }
+# }}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -188,9 +183,13 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
     ),
+
+    # 'DEFAULT_SCHEMA_CLASS': (
+    #     'rest_framework.schemas.coreapi.AutoSchema
     'DEFAULT_SCHEMA_CLASS': (
         'rest_framework.schemas.coreapi.AutoSchema'),
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+
 
 
 }
