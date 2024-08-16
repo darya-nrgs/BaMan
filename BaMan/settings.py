@@ -49,7 +49,7 @@ INSTALLED_APPS = [
     'dj_rest_auth',
     'rest_framework',
     'rest_framework.authtoken',
-
+    'drf_spectacular',
 
     'user',
     'post',
@@ -105,7 +105,7 @@ ROOT_URLCONF = 'BaMan.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -183,8 +183,13 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
     ),
+
     # 'DEFAULT_SCHEMA_CLASS': (
-    #     'rest_framework.schemas.coreapi.AutoSchema'),
+    #     'rest_framework.schemas.coreapi.AutoSchema
+    'DEFAULT_SCHEMA_CLASS': (
+        'rest_framework.schemas.coreapi.AutoSchema'),
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+
 
 
 }
