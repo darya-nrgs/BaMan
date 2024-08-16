@@ -49,14 +49,13 @@ INSTALLED_APPS = [
     'dj_rest_auth',
     'rest_framework',
     'rest_framework.authtoken',
-    'drf_spectacular',
 
     'user',
     'post',
     'Store',
     'Comment',
     'PhoneNumber',
-    'email_login',
+
     'drf_spectacular',
 
     # 'email_login',
