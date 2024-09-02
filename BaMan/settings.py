@@ -127,36 +127,23 @@ WSGI_APPLICATION = 'BaMan.wsgi.application'
 
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'bikhabidb',
-        'USER': 'root',
-        'PASSWORD': 'menu-online',
-        'HOST': 'localhost',
-        'PORT': '',
+    'dev': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    },
+    
+    'production': {
+        'ENGINE': 'django_prometheus.db.backends.mysql',
+        'NAME':config('NAME'),
+        'USER':config('USER'),
+        'PASSWORD':config('PASSWORD'),
+        'HOST':config('HOST'),  # Change to your MySQL server host if needed
+        'PORT':config('PORT'),           # Leave empty to use the default MySQL port (usually 3306)
     }
 }
 
-# DATABASES = {
-#     'dev': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
-#     },
-    
-#     'production': {
-#         'ENGINE': 'django_prometheus.db.backends.mysql',
-#         'NAME':config('NAME'),
-#         'USER':config('USER'),
-#         'PASSWORD':config('PASSWORD'),
-#         'HOST':config('HOST'),  # Change to your MySQL server host if needed
-#         'PORT':config('PORT'),           # Leave empty to use the default MySQL port (usually 3306)
-#     }
-# }
+DATABASES['default'] = DATABASES['dev' if DEBUG else 'production']
 
-# DATABASES['default'] = DATABASES['dev' if DEBUG else 'production']
-
-# Password validation
-# https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -174,9 +161,6 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
-# https://docs.djangoproject.com/en/4.2/topics/i18n/
-
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'UTC'
@@ -186,19 +170,11 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/4.2/howto/static-files/
-
-# STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 STATIC_URL = '/static/'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-
-# Default primary key field type
-# https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
