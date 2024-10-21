@@ -19,8 +19,6 @@ class post_serializer(serializers.ModelSerializer):
         model = Post
         fields = '__all__'
         read_only_fields = ['created_on', 'owner']
-    def get_likes_count(self, post):
-        return post.likes.count()
     
 
 class hashtag_serializers(serializers.ModelSerializer):
@@ -35,5 +33,3 @@ class category_serializers(serializers.ModelSerializer):
     class Meta:
         model=Category
         fields='__all__'
-
-

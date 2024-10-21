@@ -13,7 +13,8 @@ class StoreViewSet(viewsets.ModelViewSet):
     def get_serializer_class(self):
         if self.action == 'update':
             return storeUpdate_serializers
-        return super().get_serializer_class()
+        else:
+            return super().get_serializer_class() # #parent method (super())
 
     @action(detail=False, methods=['post'])
     def register(self, request):
