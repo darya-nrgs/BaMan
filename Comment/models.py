@@ -16,10 +16,10 @@ class Comment(models.Model):
     Phone_number = models.ForeignKey(Phone_number , on_delete=models.CASCADE, related_name='comment_PhoneNumber' , default='09456432345')
 
     def save(self, *args, **kwargs):
-        if not self.id:
+        if not self.pk:
             self.p_date = timezone.now()
         self.u_date = timezone.now()
-        return super(Comment, self).save(*args, **kwargs)
+        return super().save(*args, **kwargs)
 
 
 class Like(models.Model):

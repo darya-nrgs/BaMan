@@ -5,12 +5,10 @@ from user.models import Users
 class store_serializer(serializers.ModelSerializer):
     class Meta:
         model = Store
-        fields = '__all__' # Include all fields
+        fields = '__all__' 
 
-    user = serializers.PrimaryKeyRelatedField(queryset=Users.objects.all(), required=False) 
-
-    # Optional: To display the user's username instead of just ID
-    # user = serializers.StringRelatedField(read_only=True) 
+    owner = serializers.PrimaryKeyRelatedField(queryset=Users.objects.all(), required=False) # Optional: To display the user's username instead of just ID
+   
 
 class storeUpdate_serializers(serializers.ModelSerializer):
     class Meta:

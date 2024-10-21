@@ -40,9 +40,8 @@ class SignInSerializer(serializers.Serializer):
 
         attrs['user'] = user
         return attrs
-            
-            
-        
+
+
 class SignupSerializer(serializers.ModelSerializer):
     class Meta:
         model = Users

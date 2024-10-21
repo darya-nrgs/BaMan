@@ -8,7 +8,7 @@ from safedelete.models import SOFT_DELETE, UniqueConstraint, SOFT_DELETE_CASCADE
 from django.db.models import Q
 from django.core.exceptions import ValidationError
 
-
+# customizable user model :AbstractBaseUser
 class MyUserManager(BaseUserManager):
     
     def create_user(self , username ,email, password=None):

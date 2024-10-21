@@ -12,10 +12,10 @@ from rest_framework.filters import SearchFilter ,OrderingFilter
 from rest_framework.decorators import action
 
 # Create your views here.
-class CommentViewSet(ModelViewSet):
+class CommentViewSet(ModelViewSet): #CRUD
     queryset = Comment.objects.all()
     serializer_class = comment_Serializer 
-    permission_classes = [
+    permission_classes = [ #glabaly
         IsAuthenticated,
         IsOwnerOrReadOnly,
     ]
